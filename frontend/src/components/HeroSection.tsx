@@ -31,10 +31,10 @@ export default function HeroSection() {
             span,
             {
               yPercent: 0,
-              duration: 0.28,
-              ease: 'power1.out',
+              duration: 1,
+              ease: 'power3.out',
             },
-            index * 0.03,
+            index * 0.15,
           );
         }
       });
@@ -45,9 +45,9 @@ export default function HeroSection() {
         {
           opacity: 1,
           y: 0,
-          duration: 0.16,
+          duration: 0.8,
         },
-        '-=0.06',
+        '-=0.3',
       );
 
       //   Animate buttons
@@ -59,11 +59,11 @@ export default function HeroSection() {
             opacity: 1,
             y: 0,
             scale: 1,
-            duration: 0.09,
-            stagger: 0.01,
-            ease: 'power1.out',
+            duration: 0.6,
+            stagger: 0.1,
+            ease: 'power2.out',
           },
-          '-=0.04',
+          '-=0.4',
         );
       }
 
@@ -72,19 +72,19 @@ export default function HeroSection() {
         if (shape) {
           gsap.to(shape, {
             opacity: 1,
-            duration: 0.12,
-            delay: 0.03 + index * 0.01,
+            duration: 1,
+            delay: 0.5 + index * 0.1,
           });
 
           gsap.to(shape, {
             x: 'random(-30, 30)',
             y: 'random(-30, 30)',
             rotation: 'random(-5, 5)',
-            duration: 'random(0.7, 1.1)',
+            duration: 'random(4, 6)',
             repeat: -1,
             yoyo: true,
             ease: 'sine.inOut',
-            delay: index * 0.02,
+            delay: index * 0.2,
           });
         }
       });
@@ -139,9 +139,9 @@ export default function HeroSection() {
                   }}
                   animate={{ rotateX: 0, opacity: 1 }}
                   transition={{
-                    duration: 0.28,
+                    duration: 1.2,
                     ease: [0.33, 1, 0.68, 1],
-                    delay: 0.12,
+                    delay: 1.0,
                   }}
                 >
                   <div className="headline-line">
@@ -170,9 +170,9 @@ export default function HeroSection() {
                   }}
                   animate={{ rotateX: 0, opacity: 1 }}
                   transition={{
-                    duration: 0.16,
+                    duration: 1,
                     ease: [0.33, 1, 0.68, 1],
-                    delay: 0.18,
+                    delay: 2.5,
                   }}
                 >
                   {heroContent.subtext}
@@ -193,9 +193,9 @@ export default function HeroSection() {
                   }}
                   animate={{ rotateX: 0, opacity: 1 }}
                   transition={{
-                    duration: 0.09,
+                    duration: 0.9,
                     ease: [0.33, 1, 0.68, 1],
-                    delay: 0.22,
+                    delay: 2.8,
                   }}
                 >
                   <motion.a
@@ -295,9 +295,9 @@ export default function HeroSection() {
                 }}
                 animate={{ rotateX: 0, opacity: 1, y: 0 }}
                 transition={{
-                  duration: 0.18,
+                  duration: 1.2,
                   ease: [0.33, 1, 0.68, 1],
-                  delay: 0.14,
+                  delay: 1.5,
                 }}
               />
             </div>

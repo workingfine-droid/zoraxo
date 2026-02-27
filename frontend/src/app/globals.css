@@ -1,19 +1,19 @@
 /* Animated Custom Cursor */
 .custom-cursor-animated {
   position: fixed;
-  width: 32px;
-  height: 32px;
+  width: 48px;
+  height: 48px;
   border: 2px solid #00A8FF;
   border-radius: 50%;
   pointer-events: none;
   z-index: 9999;
   mix-blend-mode: difference;
   transition:
-    transform 0.1s cubic-bezier(0.4,0,0.2,1),
-    background 0.2s,
-    background-color 0.2s,
-    border-color 0.2s;
-  background: transparent;
+    transform 0.13s cubic-bezier(0.4,0,0.2,1),
+    background 0.18s,
+    background-color 0.18s,
+    border-color 0.18s;
+  background: rgba(0, 168, 255, 0.12);
 }
 @tailwind base;
 @tailwind components;

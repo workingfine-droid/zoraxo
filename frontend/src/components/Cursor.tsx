@@ -13,15 +13,18 @@ export default function Cursor() {
     };
 
     const handleMouseEnter = () => {
-      circle.style.transform = 'translate(-50%, -50%) scale(1.5)';
-      circle.style.backgroundColor = '#00A8FF'; // theme accent blue
+      circle.style.transform = 'translate(-50%, -50%) scale(1.3)';
+      circle.style.backgroundColor = 'rgba(0, 168, 255, 0.18)'; // filled light blue, low opacity
       circle.style.borderColor = '#00A8FF';
     };
     const handleMouseLeave = () => {
       circle.style.transform = 'translate(-50%, -50%) scale(1)';
-      circle.style.backgroundColor = 'transparent';
+      circle.style.backgroundColor = 'rgba(0, 168, 255, 0.12)'; // keep a subtle fill always
       circle.style.borderColor = '#00A8FF';
     };
+
+    // Set initial fill
+    circle.style.backgroundColor = 'rgba(0, 168, 255, 0.12)';
 
     document.addEventListener('mousemove', moveCursor);
     document.querySelectorAll('a, button, .hover-circle').forEach((elem) => {

@@ -401,7 +401,7 @@ export const siteContent = {
     copyright: {
       year: new Date().getFullYear(),
       text: 'All rights reserved.',
-      companyName: 'ZORAXO Technologies Pvt Ltd',
+      companyName: 'TECHNOTOUCH SOLUTION PVT. LTD.',
     },
   },
 
