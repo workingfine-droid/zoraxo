@@ -13,6 +13,14 @@ const ContactSection = () => {
     message: '',
   });
 
+  const [errors, setErrors] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    subject: '',
+    message: '',
+  });
+
   const [status, setStatus] = useState<{
     type: 'idle' | 'loading' | 'success' | 'error';
     message: string;
@@ -23,10 +31,56 @@ const ContactSection = () => {
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    setErrors((prev) => ({ ...prev, [name]: '' }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // Frontend validation
+    let valid = true;
+    const newErrors = {
+      name: '',
+      email: '',
+      phone: '',
+      subject: '',
+      message: '',
+    };
+
+    // Name validation
+    if (!formData.name.trim()) {
+      newErrors.name = 'Name is required.';
+      valid = false;
+    }
+    // Email validation
+    if (!formData.email.trim()) {
+      newErrors.email = 'Email is required.';
+      valid = false;
+    } else if (!/^\S+@\S+\.\S+$/.test(formData.email)) {
+      newErrors.email = 'Enter a valid email address.';
+      valid = false;
+    }
+    // Phone validation (10 digit number)
+    if (!formData.phone.trim()) {
+      newErrors.phone = 'Phone number is required.';
+      valid = false;
+    } else if (!/^\d{10}$/.test(formData.phone)) {
+      newErrors.phone = 'Enter a valid 10-digit phone number.';
+      valid = false;
+    }
+    // Subject validation
+    if (!formData.subject.trim()) {
+      newErrors.subject = 'Subject is required.';
+      valid = false;
+    }
+    // Message validation
+    if (!formData.message.trim()) {
+      newErrors.message = 'Message is required.';
+      valid = false;
+    }
+
+    setErrors(newErrors);
+    if (!valid) return;
+
     setStatus({ type: 'loading', message: 'Sending...' });
 
     try {
@@ -35,20 +89,21 @@ const ContactSection = () => {
       const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '';
       const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '';
 
-      // Send email using EmailJS
+      // Send email using EmailJS with template variables matching the template
       const result = await emailjs.send(
         serviceId,
         templateId,
         {
           name: formData.name,
-          email: formData.email,
-          title: formData.subject,
+          time: formData.phone, // Map phone to 'time' as per template
           message: formData.message,
+          title: formData.subject,
+          email: formData.email,
         },
         publicKey,
       );
 
-      if (result.text === 'OK') {
+      if (result.status === 200) {
         setStatus({
           type: 'success',
           message: 'Message sent successfully! We will get back to you soon.',
@@ -201,56 +256,91 @@ const ContactSection = () => {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="grid md:grid-cols-2 gap-4">
-                <input
-                  type="text"
-                  name="name"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  placeholder={contactContent.form.fields.name.placeholder}
-                  className="w-full px-4 py-3 bg-gray-50 rounded-lg border border-gray-200 focus:border-accent-blue focus:outline-none focus:ring-2 focus:ring-accent-blue/20 transition-all"
-                />
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  placeholder={contactContent.form.fields.email.placeholder}
-                  className="w-full px-4 py-3 bg-gray-50 rounded-lg border border-gray-200 focus:border-accent-blue focus:outline-none focus:ring-2 focus:ring-accent-blue/20 transition-all"
-                />
+                <div className="flex flex-col w-full">
+                  <input
+                    type="text"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                    placeholder={contactContent.form.fields.name.placeholder}
+                    className={`w-full px-4 py-3 bg-gray-50 rounded-lg border border-gray-200 focus:border-accent-blue focus:outline-none focus:ring-2 focus:ring-accent-blue/20 transition-all ${errors.name ? 'border-red-500' : ''}`}
+                  />
+                  {errors.name && (
+                    <span className="text-red-500 text-xs mt-1">
+                      {errors.name}
+                    </span>
+                  )}
+                </div>
+                <div className="flex flex-col w-full">
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                    placeholder={contactContent.form.fields.email.placeholder}
+                    className={`w-full px-4 py-3 bg-gray-50 rounded-lg border border-gray-200 focus:border-accent-blue focus:outline-none focus:ring-2 focus:ring-accent-blue/20 transition-all ${errors.email ? 'border-red-500' : ''}`}
+                  />
+                  {errors.email && (
+                    <span className="text-red-500 text-xs mt-1">
+                      {errors.email}
+                    </span>
+                  )}
+                </div>
               </div>
 
               <div className="grid md:grid-cols-2 gap-4">
-                <input
-                  type="tel"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  required
-                  placeholder={contactContent.form.fields.phone.placeholder}
-                  className="w-full px-4 py-3 bg-gray-50 rounded-lg border border-gray-200 focus:border-accent-blue focus:outline-none focus:ring-2 focus:ring-accent-blue/20 transition-all"
-                />
-                <input
-                  type="text"
-                  name="subject"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  required
-                  placeholder={contactContent.form.fields.subject.placeholder}
-                  className="w-full px-4 py-3 bg-gray-50 rounded-lg border border-gray-200 focus:border-accent-blue focus:outline-none focus:ring-2 focus:ring-accent-blue/20 transition-all"
-                />
+                <div className="flex flex-col w-full">
+                  <input
+                    type="tel"
+                    name="phone"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    required
+                    placeholder={contactContent.form.fields.phone.placeholder}
+                    className={`w-full px-4 py-3 bg-gray-50 rounded-lg border border-gray-200 focus:border-accent-blue focus:outline-none focus:ring-2 focus:ring-accent-blue/20 transition-all ${errors.phone ? 'border-red-500' : ''}`}
+                  />
+                  {errors.phone && (
+                    <span className="text-red-500 text-xs mt-1">
+                      {errors.phone}
+                    </span>
+                  )}
+                </div>
+                <div className="flex flex-col w-full">
+                  <input
+                    type="text"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleChange}
+                    required
+                    placeholder={contactContent.form.fields.subject.placeholder}
+                    className={`w-full px-4 py-3 bg-gray-50 rounded-lg border border-gray-200 focus:border-accent-blue focus:outline-none focus:ring-2 focus:ring-accent-blue/20 transition-all ${errors.subject ? 'border-red-500' : ''}`}
+                  />
+                  {errors.subject && (
+                    <span className="text-red-500 text-xs mt-1">
+                      {errors.subject}
+                    </span>
+                  )}
+                </div>
               </div>
 
-              <textarea
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                required
-                placeholder={contactContent.form.fields.message.placeholder}
-                rows={6}
-                className="w-full px-4 py-3 bg-gray-50 rounded-lg border border-gray-200 focus:border-accent-blue focus:outline-none focus:ring-2 focus:ring-accent-blue/20 transition-all resize-none"
-              />
+              <div className="flex flex-col w-full">
+                <textarea
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  required
+                  placeholder={contactContent.form.fields.message.placeholder}
+                  rows={6}
+                  className={`w-full px-4 py-3 bg-gray-50 rounded-lg border border-gray-200 focus:border-accent-blue focus:outline-none focus:ring-2 focus:ring-accent-blue/20 transition-all resize-none ${errors.message ? 'border-red-500' : ''}`}
+                />
+                {errors.message && (
+                  <span className="text-red-500 text-xs mt-1">
+                    {errors.message}
+                  </span>
+                )}
+              </div>
 
               {status.message && (
                 <div

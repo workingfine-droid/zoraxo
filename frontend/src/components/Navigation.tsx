@@ -37,6 +37,11 @@ export default function Navigation() {
         <div className="flex items-center justify-between h-18 lg:h-18">
           {/* Logo */}
           <a href="/" className="flex items-center gap-2 select-none">
+            <img
+              src="/images/ZoraxoLogo.png"
+              alt="Logo"
+              className="h-12 w-12 object-contain rounded-full"
+            />
             <span className="flex items-end gap-2">
               <span className="text-2xl lg:text-3xl font-bold text-primary-navy tracking-tight uppercase">
                 ZORAXO
